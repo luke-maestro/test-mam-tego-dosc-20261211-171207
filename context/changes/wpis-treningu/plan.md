@@ -58,5 +58,5 @@ Zmienia układ: nie
 
 #### Automated
 
-- [ ] 1.1 Pełny zestaw testów przechodzi (`node --test`)
-- [ ] 1.2 `src/odpowiedz.js` bez zmian względem 0bec011
+- [x] 1.1 Pełny zestaw testów przechodzi (`node --test`)
+- [x] 1.2 `src/odpowiedz.js` bez zmian względem 0bec011

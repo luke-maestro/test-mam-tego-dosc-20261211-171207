@@ -13,3 +13,12 @@ test("punkt zdrowia odpowiada ok", async () => {
   assert.equal(odpowiedz.status, 200);
   assert.equal(await odpowiedz.text(), "ok");
 });
+
+test("strona pokazuje sumę minut po liście", () => {
+  const html = strona(TRENINGI);
+  assert.match(html, /<\/ul><p id="suma">Suma: 87 min<\/p>/);
+});
+
+test("suma jest liczona z przekazanej listy", () => {
+  assert.match(strona([{ data: "2026-12-11", rodzaj: "bieg", minuty: 20 }]), /Suma: 20 min/);
+});
