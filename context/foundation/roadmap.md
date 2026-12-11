@@ -52,3 +52,7 @@ top_blocker: none
 - **Risk:** suma liczona z listy treningów w kodzie, bez zapisu i bez bazy
 - **Status:** ready
 - **Potrzebuje:** nic
+
+## Done
+
+- **S-02: Ania widzi pod listą sumę minut wszystkich treningów** — Archived 2026-12-11 → `context/archive/2026-12-11-wpis-treningu/`. Lesson: —.
