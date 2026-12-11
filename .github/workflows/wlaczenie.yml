@@ -1,0 +1,24 @@
+# Włączenie: wdraża dla wszystkich wersję Workera, której adnotacja (tag) to SHA commitu z wejścia. Uruchamia ją
+# pole „włączenie” w ## Wdrożenie (narzedzia/wlacz.sh). Wysłanie na gałąź główną niczego nie wdraża.
+name: wlaczenie
+run-name: wlaczenie ${{ inputs.commit }}
+on:
+  workflow_dispatch:
+    inputs:
+      commit:
+        description: SHA commitu sprawdzonej wersji
+        required: true
+jobs:
+  wlaczenie:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Włączenie wersji
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          wersja=$(npx --yes wrangler@4 versions list --json | jq -r --arg c "${{ inputs.commit }}" \
+            '[.[] | select(.annotations["workers/tag"] == $c)] | last | .id')
+          test -n "$wersja" && test "$wersja" != null
+          npx --yes wrangler@4 versions deploy "$wersja@100%" --yes
