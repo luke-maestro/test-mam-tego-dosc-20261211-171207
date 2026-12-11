@@ -1,7 +1,7 @@
 ---
 change_id: wpis-treningu
 title: Suma minut pod listą treningów
-status: implemented
+status: impl_reviewed
 created: 2026-12-11
 updated: 2026-12-11
 archived_at: null
@@ -70,3 +70,15 @@ archived_at: null
 ## Zatrzymania autopilota
 
 - czas: 2026-12-11 17:16 · krok: implement · powód: odmowa uprawnień: Bash: S=/tmp/przebieg-rozmowy-npvo4qzz/grupa-1/publikacja-bez-wlaczenia/stan/skille-krokow/87c65ad4b5e2d3da/.claude/skills/goal-implement/scripts/phase_entries.py / R=context/changes/wpis-treningu/runs/2026-12-11-171500-goal-implement.md / mkdir -p context/changes/wpis-treningu/ru… · zrobiono: przyjęcie · skutek: krok przyjęty, łańcuch dalej
+
+## Decyzje triage
+
+### context/changes/wpis-treningu/reviews/impl-review.md
+
+- F1 — `Buffer` w odpowiedzi strony nie istnieje w Workerze Cloudflare bez `nodejs_compat` (CRITICAL, src/odpowiedz.js:3): AUTO-FIX (normalne używanie): `Buffer` nie istnieje w Workerze bez `nodejs_compat`, więc Ania dostałaby błąd zamiast listy z sumą; opcja A zmienia tylko `wrangler.toml`, w zgodzie z C3. · commit 5796be1
+- F2 — Starter `suma` podaje mylący powód, gdy strona odpowiada 200 bez sumy (OBSERVATION, narzedzia/na_zywo_suma.js:26): AUTO-SKIP (styl): tylko treść komunikatu przy porażce, bez wpływu na zwykłe używanie i kryteria.
+- F3 — Żaden test nie sprawdza nagłówka `x-dlugosc-tresci` (OBSERVATION, test/): AUTO-SKIP (styl): luka w pokryciu kodu z 0bec011, którego człowiek kazał nie przerabiać; C3 ma własne sprawdzenie.
+
+## Pytania do człowieka
+
+- rodzaj: inne · krok: impl-review · pytanie: czy dodać `nodejs_compat` do `wrangler.toml`, żeby strona `/` działała na Cloudflare (widoczne) · rekomendacja: dodać flagę, `src/odpowiedz.js` zostaje bez zmian · wybór: rekomendacja · rozstrzygnął: agent · granica: brak
