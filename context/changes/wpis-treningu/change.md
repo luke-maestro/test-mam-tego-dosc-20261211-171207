@@ -1,7 +1,7 @@
 ---
 change_id: wpis-treningu
 title: Suma minut pod listą treningów
-status: new
+status: planned
 created: 2026-12-11
 updated: 2026-12-11
 archived_at: null
