@@ -54,6 +54,10 @@ Zmienia układ: nie
   - **Why**: Człowiek kazał dokończyć kawałek na gałęzi bez przerabiania tego, co już na niej jest (C3).
   - **Criteria**: C3
   - **Files**: `src/odpowiedz.js`
+- **PC2 (Phase 1)**: Poprawka z przeglądu (F1): do `wrangler.toml` dochodzi `compatibility_flags = ["nodejs_compat"]`, bo `Buffer` z `src/odpowiedz.js` nie istnieje w Workerze bez tej flagi.
+  - **Why**: Bez flagi strona `/` na Cloudflare kończy się błędem zamiast listy z sumą; poprawka nie rusza `src/odpowiedz.js` (C3).
+  - **Criteria**: C1, C3
+  - **Files**: `wrangler.toml`
 
 ## Progress
 
