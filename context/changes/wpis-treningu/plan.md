@@ -50,6 +50,11 @@ Zmienia układ: nie
 
 > Append-only. One entry per departure from the plan, written in the same commit as the phase. See `references/progress-format.md`.
 
+- **PC1 (Phase 1)**: Plik src/odpowiedz.js pochodzi z wcześniejszego commitu 0bec011 na gałęzi i zostaje bez zmian.
+  - **Why**: Człowiek kazał dokończyć kawałek na gałęzi bez przerabiania tego, co już na niej jest (C3).
+  - **Criteria**: C3
+  - **Files**: `src/odpowiedz.js`
+
 ## Progress
 
 > Convention: `- [ ]` pending, `- [x]` done. Append ` — <commit sha>` when a step lands. Do not rename step titles.
@@ -58,5 +63,5 @@ Zmienia układ: nie
 
 #### Automated
 
-- [x] 1.1 Pełny zestaw testów przechodzi (`node --test`)
-- [x] 1.2 `src/odpowiedz.js` bez zmian względem 0bec011
+- [x] 1.1 Pełny zestaw testów przechodzi (`node --test`) — c50c636
+- [x] 1.2 `src/odpowiedz.js` bez zmian względem 0bec011 — c50c636
